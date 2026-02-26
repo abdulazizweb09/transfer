@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="nav">
+      <h2>– TOP-50 CLUBS BY EXPENDITURE IN {{ last_season.name }} –</h2>
+
+      <table class="content-nav">
+        <thead>
+          <tr>
+            <td>#</td>
+            <td>club</td>
+            <td>expenditures, mill. euro</td>
+          </tr>
+        </thead>
+      </table>
+  </div>
+
+  <div class="latest-transfers">
+    <table class="top-players" style="margin-top: 90px">
+      {% for club in clubs %}
+        <tr>
+            <td style="width: 150px">{{ forloop.counter }}</td>
+            <td style="width: 250px">{{ club.name }}</td>
+            <td>{{ club.total_expense|default:"0.0" }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+
+    <hr>
+    <p>
+      It is a list of the most expensive transfers of all time.
+      The minimum transfer value is 50 million euro.
+    </p>
+  </div>
+{% endblock %}

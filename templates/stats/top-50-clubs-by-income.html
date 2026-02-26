@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+      <div class="nav">
+          <h2>– TOP-50 CLUBS BY INCOME IN {{ last_season.name }} –</h2>
+          <table class="content-nav">
+            <thead>
+              <tr>
+                <td>#</td>
+                <td>club</td>
+                <td>
+                  income, mill. euro
+                </td>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      <div class="latest-transfers">
+        
+        <table class="top-players" style="margin-top: 100px">
+         {% for club in clubs %}
+            <tr>
+            <td style="width: 150px ">{{ forloop.counter }}</td>
+            <td style="width: 250px ">{{ club.name }}</td>
+            <td>{{ club.total_income |default:"0.0" }}</td>
+          </tr>
+         {% endfor %}
+        </table>
+        <hr>
+        <p>It is a list of top-50 clubs with the highest revenue on transfers, received in the 2025/2026 fiscal year.</p>
+      </div>
+{% endblock %}
